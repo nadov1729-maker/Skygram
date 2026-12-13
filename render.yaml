@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: skygram
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    disk: {name: data, mountPath: /var/data, sizeGB: 1}
+    envVars:
+      - {key: DATA_DIR, value: /var/data}
+      - {key: TURN_URLS, sync: false}
+      - {key: TURN_USER, sync: false}
+      - {key: TURN_PASS, sync: false}
